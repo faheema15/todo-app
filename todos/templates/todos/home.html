@@ -1,0 +1,12 @@
+{% extends 'todos/base.html' %}
+
+{% block content %}
+<h2>Welcome to Todo App</h2>
+<p>A simple todo application</p>
+
+{% if user.is_authenticated %}
+    <p><a href="{% url 'todo_list' %}" class="btn btn-primary">View My Todos</a></p>
+{% else %}
+    <p>Please <a href="{% url 'login' %}">login</a> or <a href="{% url 'register' %}">register</a> to get started.</p>
+{% endif %}
+{% endblock %}

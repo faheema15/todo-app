@@ -1,0 +1,25 @@
+{% extends 'todos/base.html' %}
+
+{% block content %}
+<h2>My Todos</h2>
+<p><a href="{% url 'add_todo' %}" class="btn btn-success">Add New Todo</a></p>
+
+{% for todo in todos %}
+    <div class="todo-item {{ todo.priority }} {% if todo.completed %}completed{% endif %}">
+        <h3>{{ todo.title }}</h3>
+        {% if todo.description %}
+            <p>{{ todo.description }}</p>
+        {% endif %}
+        <small>Priority: {{ todo.get_priority_display }} | Created: {{ todo.created_at|date:"M d, Y" }}</small>
+        <div>
+            <a href="{% url 'toggle_todo' todo.id %}" class="btn btn-primary">
+                {% if todo.completed %}Mark Incomplete{% else %}Mark Complete{% endif %}
+            </a>
+            <a href="{% url 'delete_todo' todo.id %}" class="btn btn-danger" 
+               onclick="return confirm('Are you sure?')">Delete</a>
+        </div>
+    </div>
+{% empty %}
+    <p>No todos yet. <a href="{% url 'add_todo' %}">Add your first todo!</a></p>
+{% endfor %}
+{% endblock %}
